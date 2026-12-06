@@ -283,4 +283,71 @@ router.post('/', async (req, res) => {
     }
 });
 
+// PATCH /bookings/:id/status
+router.patch('/:id/status', async (req, res) => {
+    try {
+        const { id } = req.params;
+        const { status } = req.body || {};
+
+        // 1. Validate the new status
+        if (!rules.BOOKING_STATUSES.includes(status)) {
+            return res.status(400).json({
+                error: 'Invalid booking status'
+            });
+        }
+
+        // 2. Get the current booking
+        const [rows] = await pool.query(
+            'SELECT * FROM bookings WHERE id = ?',
+            [id]
+        );
+
+        // 3. Check if booking exists
+        if (rows.length === 0) {
+            return res.status(404).json({
+                error: 'Booking not found'
+            });
+        }
+
+        const booking = rows[0];
+
+        // 4. Check cancellation rules
+        if (status === 'cancelled' &&
+            !rules.CANCELLABLE_STATUSES.includes(booking.status)) {
+            return res.status(409).json({
+                error: 'This booking cannot be cancelled'
+            });
+        }
+
+        // 5. Update booking status
+        const [result] = await pool.query(
+            `UPDATE bookings SET status = ?
+             WHERE id = ? AND status = ?`,
+            [status, id, booking.status]
+        );
+
+        if (result.affectedRows === 0) {
+            return res.status(409).json({
+                error: 'Booking changed or no longer exists'
+            });
+        }
+
+        // 6. Get updated booking
+        const [updatedRows] = await pool.query(
+            'SELECT * FROM bookings WHERE id = ?',
+            [id]
+        );
+
+        // 7. Return updated booking
+        res.status(200).json(updatedRows[0]);
+
+    } catch (error) {
+        console.error(error);
+
+        res.status(500).json({
+            error: 'Failed to update booking status'
+        });
+    }
+});
+
    module.exports = router;
