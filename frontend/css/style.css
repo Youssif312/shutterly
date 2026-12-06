@@ -1,0 +1,72 @@
+/* Shared base CSS. Frozen after kickoff: put page-specific CSS in your own css/<page>.css file (no inline styles, no <style> blocks). */
+:root {
+  --bg: #f7f7fa; --card: #fff; --text: #1f2430; --muted: #6b7280;
+  --primary: #4f46e5; --primary-dark: #4338ca; --danger: #dc2626; --success: #16a34a; --warn: #d97706;
+  --border: #e5e7eb; --radius: 10px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+a { color: var(--primary); text-decoration: none; }
+.container { max-width: 1100px; margin: 0 auto; padding: 24px 16px; }
+h1, h2, h3 { line-height: 1.25; }
+
+/* navbar / footer (rendered by layout.js) */
+.navbar { background: var(--card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; }
+.navbar .inner { max-width: 1100px; margin: 0 auto; padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
+.navbar .brand { font-weight: 700; font-size: 1.15rem; color: var(--text); margin-right: auto; }
+.navbar a.link { color: var(--muted); font-size: .95rem; }
+.navbar a.link:hover, .navbar a.link.active { color: var(--primary); }
+.adminbar { background: #1f2430; }
+.adminbar .inner { max-width: 1100px; margin: 0 auto; padding: 8px 16px; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.adminbar a { color: #d1d5db; font-size: .9rem; }
+.adminbar a.active, .adminbar a:hover { color: #fff; }
+.footer { text-align: center; color: var(--muted); padding: 24px 16px; border-top: 1px solid var(--border); margin-top: 40px; font-size: .9rem; }
+
+/* components */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.card img { width: 100%; height: 180px; object-fit: cover; display: block; }
+.card .body { padding: 16px; }
+.btn { display: inline-block; background: var(--primary); color: #fff; border: 0; padding: 9px 18px; border-radius: 8px; cursor: pointer; font-size: .95rem; }
+.btn:hover { background: var(--primary-dark); color: #fff; }
+.btn.secondary { background: #e5e7eb; color: var(--text); }
+.btn.danger { background: var(--danger); }
+.btn.small { padding: 5px 12px; font-size: .85rem; }
+
+form .field { margin-bottom: 14px; }
+label { display: block; font-weight: 600; margin-bottom: 4px; font-size: .9rem; }
+input, select, textarea { width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; font: inherit; background: #fff; }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--primary); border-color: transparent; }
+
+table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); font-size: .92rem; }
+th { background: #f3f4f6; }
+.table-wrap { overflow-x: auto; }
+
+.badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: .8rem; font-weight: 600; background: #e5e7eb; }
+.badge.requested { background: #fef3c7; color: #92400e; }
+.badge.confirmed { background: #dbeafe; color: #1e40af; }
+.badge.done { background: #dcfce7; color: #166534; }
+.badge.cancelled { background: #fee2e2; color: #991b1b; }
+
+.alert { padding: 12px 16px; border-radius: 8px; margin: 12px 0; }
+.alert.success { background: #dcfce7; color: #166534; }
+.alert.error { background: #fee2e2; color: #991b1b; }
+.stat-card { padding: 20px; text-align: center; }
+.stat-card .num { font-size: 2rem; font-weight: 700; color: var(--primary); }
+
+/* admin navbar (its own bar, dark theme) */
+.navbar.admin { background: #1f2430; border-bottom-color: #1f2430; }
+.navbar.admin .brand { color: #fff; }
+.navbar.admin a.link { color: #d1d5db; }
+.navbar.admin a.link:hover, .navbar.admin a.link.active { color: #fff; }
+
+/* hover effects: transitions and animation */
+.btn, .navbar a { transition: background .2s, color .2s, transform .2s; }
+.btn:hover { transform: translateY(-1px); }
+.card { transition: transform .2s, box-shadow .2s; }
+.card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(0, 0, 0, .1); }
+tbody tr { transition: background .15s; }
+tbody tr:hover { background: #f9fafb; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.alert { animation: fadeIn .3s ease; }
