@@ -350,4 +350,36 @@ router.patch('/:id/status', async (req, res) => {
     }
 });
 
+// DELETE /bookings/:id
+router.delete('/:id', async (req, res) => {
+    try {
+        const { id } = req.params;
+
+        // Delete the booking
+        const [result] = await pool.query(
+            'DELETE FROM bookings WHERE id = ?',
+            [id]
+        );
+
+        // Check if booking exists
+        if (result.affectedRows === 0) {
+            return res.status(404).json({
+                error: 'Booking not found'
+            });
+        }
+
+        // Return success response
+        res.status(200).json({
+            message: 'Booking deleted'
+        });
+
+    } catch (error) {
+        console.error(error);
+
+        res.status(500).json({
+            error: 'Failed to delete booking'
+        });
+    }
+});
+
    module.exports = router;
