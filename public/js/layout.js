@@ -16,10 +16,10 @@
 
   const nav = document.getElementById('navbar');
   if (nav) {
-    let html = `<nav class="navbar"><div class="inner"><a class="brand" href="/home.html">📷 Photo Studio</a>${a(publicLinks, 'link')}<a class="link" href="/admin/dashboard.html">Admin</a></div></nav>`;
+    let html = `<nav class="navbar"><div class="inner"><a class="brand" href="/home.html">📷 Shutterly</a>${a(publicLinks, 'link')}<a class="link" href="/admin/dashboard.html">Admin</a></div></nav>`;
     if (document.body.dataset.admin) html += `<div class="adminbar"><div class="inner">${a(adminLinks, '')}</div></div>`;
     nav.innerHTML = html;
   }
   const foot = document.getElementById('footer');
-  if (foot) foot.innerHTML = `<div class="footer">© ${new Date().getFullYear()} Photo Studio. Project 25.</div>`;
+  if (foot) foot.innerHTML = `<div class="footer">© ${new Date().getFullYear()} Shutterly. Project 25.</div>`;
 })();

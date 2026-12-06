@@ -1,7 +1,7 @@
 {
   "info": {
     "_postman_id": "cee4bddf-b7ab-44d9-87d3-1a54d30aaed0",
-    "name": "Project 25 - Photo Studio API",
+    "name": "Shutterly API (Project 25)",
     "description": "Built from docs/API_CONTRACT.md. Start the server (npm run dev), reset data with schema.sql, then run a folder with the Collection Runner. Each folder is self-contained: create requests save ids into variables used by the update/delete requests after them.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },

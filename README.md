@@ -1,4 +1,4 @@
-# Project 25: Photo Studio
+# Shutterly (Project 25)
 
 Photography studio booking system (Node.js + Express + MySQL + plain HTML/CSS/JS).
 

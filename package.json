@@ -1,7 +1,7 @@
 {
-  "name": "project-25-photo-studio",
+  "name": "shutterly",
   "version": "1.0.0",
-  "description": "Photography studio booking system",
+  "description": "Shutterly: photography studio booking system (Project 25)",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
