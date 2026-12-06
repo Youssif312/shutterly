@@ -25,7 +25,7 @@ router.get('/package-options', async (req, res) => {
     }
 });
 
-module.exports = router;
+
 
 
 // GET /bookings
@@ -69,3 +69,31 @@ router.get('/', async (req, res) => {
         });
     }
 });
+
+// GET /bookings/:id
+router.get('/:id', async (req, res) => {
+    try {
+        const { id } = req.params;
+
+        const [rows] = await pool.query(
+            'SELECT * FROM bookings WHERE id = ?',
+            [id]
+        );
+
+        if (rows.length === 0) {
+            return res.status(404).json({
+                error: 'Booking not found'
+            });
+        }
+
+        res.status(200).json(rows[0]);
+
+    } catch (error) {
+        console.error(error);
+
+        res.status(500).json({
+            error: 'Failed to load booking'
+        });
+    }
+});
+   module.exports = router;
