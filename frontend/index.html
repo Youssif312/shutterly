@@ -12,10 +12,35 @@
   <div id="navbar"></div>
 
   <!-- Member 1 owns this page -->
+  <header class="hero">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <h1>Photography sessions, booked in minutes</h1>
+        <p>Pick a package, choose your photographer and a date. We handle weddings, product shoots and portraits across Cairo and beyond.</p>
+        <div class="hero-actions">
+          <a class="btn" href="/packages.html">Browse packages</a>
+          <a class="btn secondary" href="/book.html">Book a session</a>
+        </div>
+      </div>
+      <div id="hero-gallery" class="hero-gallery" aria-hidden="true"></div>
+    </div>
+  </header>
+
   <main class="container">
-    <h1>Home</h1>
     <div id="message"></div>
-    <div id="content"><p>TODO (Member 1)</p></div>
+
+    <section class="home-section">
+      <h2>Browse by category</h2>
+      <div id="categories" class="categories"></div>
+    </section>
+
+    <section class="home-section">
+      <div class="section-head">
+        <h2>Featured packages</h2>
+        <a href="/packages.html">See all packages</a>
+      </div>
+      <div id="content" class="grid"><p class="muted">Loading packages...</p></div>
+    </section>
   </main>
 
   <div id="footer"></div>

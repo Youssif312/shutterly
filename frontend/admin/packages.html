@@ -15,7 +15,72 @@
   <main class="container">
     <h1>Manage packages</h1>
     <div id="message"></div>
-    <div id="content"><p>TODO (Member 1)</p></div>
+
+    <section class="panel">
+      <h2 id="form-title">Add a package</h2>
+      <form id="package-form" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="photographer_id">Photographer</label>
+            <select id="photographer_id" name="photographer_id">
+              <option value="">Choose a photographer</option>
+            </select>
+            <small class="field-error" data-error-for="photographer_id"></small>
+          </div>
+          <div class="field">
+            <label for="category">Category</label>
+            <select id="category" name="category">
+              <option value="">Choose a category</option>
+            </select>
+            <small class="field-error" data-error-for="category"></small>
+          </div>
+          <div class="field wide">
+            <label for="name">Package name</label>
+            <input type="text" id="name" name="name" maxlength="150">
+            <small class="field-error" data-error-for="name"></small>
+          </div>
+          <div class="field">
+            <label for="price">Price (EGP)</label>
+            <input type="number" id="price" name="price" min="0" step="0.01" inputmode="decimal">
+            <small class="field-error" data-error-for="price"></small>
+          </div>
+          <div class="field">
+            <label for="hours">Included hours</label>
+            <input type="number" id="hours" name="hours" min="1" step="1" inputmode="numeric">
+            <small class="field-error" data-error-for="hours"></small>
+          </div>
+          <div class="field wide">
+            <label for="image_url">Image link</label>
+            <input type="text" id="image_url" name="image_url" maxlength="500" placeholder="https://...">
+            <small class="field-error" data-error-for="image_url"></small>
+          </div>
+          <div class="field wide">
+            <label for="description">Description</label>
+            <textarea id="description" name="description" rows="3"></textarea>
+            <small class="field-error" data-error-for="description"></small>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" id="save-btn" class="btn">Add package</button>
+          <button type="button" id="cancel-btn" class="btn secondary hidden">Cancel editing</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>All packages</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Photo</th><th>Name</th><th>Photographer</th><th>Category</th>
+              <th>Price</th><th>Hours</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="content"><tr><td colspan="7">Loading packages...</td></tr></tbody>
+        </table>
+      </div>
+    </section>
   </main>
 
   <div id="footer"></div>
