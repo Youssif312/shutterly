@@ -1,26 +1,726 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Manage bookings | Shutterly</title>
-  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
-  <link rel="stylesheet" href="/css/style.css">
-  <link rel="stylesheet" href="/css/admin-bookings.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Manage bookings | Shutterly</title>
+
+    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/admin-bookings.css">
 </head>
+
 <body data-admin="true">
-  <div id="navbar"></div>
 
-  <!-- Member 2 owns this page -->
-  <main class="container">
-    <h1>Manage bookings</h1>
-    <div id="message"></div>
-    <div id="content"><p>TODO (Member 2)</p></div>
-  </main>
+    <!-- Shared admin navigation -->
+    <div id="navbar"></div>
 
-  <div id="footer"></div>
-  <script src="/js/api.js"></script>
-  <script src="/js/layout.js"></script>
-  <script src="/js/admin-bookings.js"></script>
+    <!-- Member 2: Admin Manage Bookings -->
+    <main class="container admin-bookings-page">
+
+        <!-- Page heading -->
+        <section class="admin-bookings-heading">
+
+            <div>
+
+                <span class="eyebrow">
+                    STUDIO MANAGEMENT
+                </span>
+
+                <h1>
+                    Manage <span>bookings.</span>
+                </h1>
+
+                <p>
+                    Monitor, organize and manage your
+                    studio reservations in one place.
+                </p>
+
+            </div>
+
+            <button
+                type="button"
+                id="refresh-btn"
+                class="btn refresh-btn"
+            >
+
+                <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                >
+                    <path d="M20 11a8 8 0 1 0-2.3 5.7"></path>
+                    <path d="M20 4v7h-7"></path>
+                </svg>
+
+                Refresh bookings
+
+            </button>
+
+        </section>
+
+
+        <!-- Success and error messages -->
+        <div
+            id="message"
+            role="status"
+            aria-live="polite"
+        ></div>
+
+
+        <!-- Booking statistics -->
+        <section
+            class="booking-stats"
+            aria-label="Booking statistics"
+        >
+
+            <!-- Total bookings -->
+            <article class="booking-stat total-stat">
+
+                <div class="stat-top">
+
+                    <span>Total bookings</span>
+
+                    <span class="stat-icon" aria-hidden="true">
+
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.7"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <rect x="3" y="5" width="18"
+                                  height="16" rx="2"></rect>
+                            <path d="M16 3v4M8 3v4M3 10h18"></path>
+                        </svg>
+
+                    </span>
+
+                </div>
+
+                <strong id="stat-total" class="stat-value">
+                    —
+                </strong>
+
+                <p>All studio reservations</p>
+
+            </article>
+
+
+            <!-- Requested bookings -->
+            <article class="booking-stat requested-stat">
+
+                <div class="stat-top">
+
+                    <span>Requested</span>
+
+                    <span class="stat-icon" aria-hidden="true">
+
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.7"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <circle cx="12" cy="12" r="9"></circle>
+                            <path d="M12 7v5l3 2"></path>
+                        </svg>
+
+                    </span>
+
+                </div>
+
+                <strong id="stat-requested" class="stat-value">
+                    —
+                </strong>
+
+                <p>Awaiting confirmation</p>
+
+            </article>
+
+
+            <!-- Confirmed bookings -->
+            <article class="booking-stat confirmed-stat">
+
+                <div class="stat-top">
+
+                    <span>Confirmed</span>
+
+                    <span class="stat-icon" aria-hidden="true">
+
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.7"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <rect x="3" y="5" width="18"
+                                  height="16" rx="2"></rect>
+                            <path d="M16 3v4M8 3v4M3 10h18"></path>
+                            <path d="m8 15 2 2 5-5"></path>
+                        </svg>
+
+                    </span>
+
+                </div>
+
+                <strong id="stat-confirmed" class="stat-value">
+                    —
+                </strong>
+
+                <p>Approved reservations</p>
+
+            </article>
+
+
+            <!-- Completed bookings -->
+            <article class="booking-stat done-stat">
+
+                <div class="stat-top">
+
+                    <span>Done</span>
+
+                    <span class="stat-icon" aria-hidden="true">
+
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.7"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <circle cx="12" cy="12" r="9"></circle>
+                            <path d="m8 12 3 3 5-6"></path>
+                        </svg>
+
+                    </span>
+
+                </div>
+
+                <strong id="stat-done" class="stat-value">
+                    —
+                </strong>
+
+                <p>Completed sessions</p>
+
+            </article>
+
+
+            <!-- Cancelled bookings -->
+            <article class="booking-stat cancelled-stat">
+
+                <div class="stat-top">
+
+                    <span>Cancelled</span>
+
+                    <span class="stat-icon" aria-hidden="true">
+
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.7"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <circle cx="12" cy="12" r="9"></circle>
+                            <path d="m9 9 6 6m0-6-6 6"></path>
+                        </svg>
+
+                    </span>
+
+                </div>
+
+                <strong id="stat-cancelled" class="stat-value">
+                    —
+                </strong>
+
+                <p>Cancelled reservations</p>
+
+            </article>
+
+        </section>
+
+
+        <!-- Booking management panel -->
+        <section class="admin-bookings-panel">
+
+            <!-- Table heading -->
+            <div class="management-heading">
+
+                <div>
+
+                    <span class="panel-eyebrow">
+                        RESERVATION OVERVIEW
+                    </span>
+
+                    <h2>All reservations</h2>
+
+                    <p>
+                        View booking details, update statuses
+                        and manage reservations.
+                    </p>
+
+                </div>
+
+                <span id="results-count" class="results-count">
+                    0 bookings
+                </span>
+
+            </div>
+
+
+            <!-- Search and filters -->
+            <form id="filter-form" class="booking-filters">
+
+                <div class="filter-field search-field">
+
+                    <label for="search-input">
+                        Search bookings
+                    </label>
+
+                    <div class="admin-search-control">
+
+                        <svg
+                            width="18"
+                            height="18"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.7"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+
+                        <input
+                            type="search"
+                            id="search-input"
+                            name="search"
+                            placeholder="Search by name,phone or email..."
+                            maxlength="150"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="filter-field">
+
+                    <label for="status-filter">
+                        Booking status
+                    </label>
+
+                    <select id="status-filter" name="status">
+
+                        <option value="">All statuses</option>
+
+                        <option value="requested">
+                            Requested
+                        </option>
+
+                        <option value="confirmed">
+                            Confirmed
+                        </option>
+
+                        <option value="done">
+                            Done
+                        </option>
+
+                        <option value="cancelled">
+                            Cancelled
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="filter-actions">
+
+                    <button
+                        type="submit"
+                        id="apply-filters-btn"
+                        class="btn apply-filters-btn"
+                    >
+                        Apply filters
+                    </button>
+
+                    <button
+                        type="button"
+                        id="clear-filters-btn"
+                        class="btn secondary clear-filters-btn"
+                    >
+                        Reset
+                    </button>
+
+                </div>
+
+            </form>
+
+
+            <!-- Loading state -->
+            <div
+                id="loading-state"
+                class="admin-state"
+                role="status"
+            >
+
+                <div class="admin-spinner"></div>
+
+                <h3>Loading bookings...</h3>
+
+                <p>Retrieving reservations from the database.</p>
+
+            </div>
+
+
+            <!-- Empty state -->
+            <div
+                id="empty-state"
+                class="admin-state"
+                hidden
+            >
+
+                <div class="empty-icon" aria-hidden="true">
+
+                    <svg
+                        width="36"
+                        height="36"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    >
+                        <rect x="3" y="5" width="18"
+                              height="16" rx="2"></rect>
+
+                        <path d="M16 3v4M8 3v4M3 10h18"></path>
+
+                        <path d="m10 14 4 4m0-4-4 4"></path>
+
+                    </svg>
+
+                </div>
+
+                <h3>No bookings found</h3>
+
+                <p>
+                    Try a different search or reset your filters.
+                </p>
+
+            </div>
+
+
+            <!-- Booking table -->
+            <div
+                id="table-container"
+                class="table-wrap admin-table-wrap"
+                hidden
+            >
+
+                <table class="admin-bookings-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th scope="col">Booking ID</th>
+
+                            <th scope="col">Customer</th>
+
+                            <th scope="col">Package</th>
+
+                            <th scope="col">Session date</th>
+
+                            <th scope="col">Total amount</th>
+
+                            <th scope="col">Status</th>
+
+                            <th scope="col">Actions</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <!-- Rows inserted dynamically by JavaScript -->
+                    <tbody id="bookings-table-body"></tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- Table footer -->
+            <div class="management-footer">
+
+                <p id="table-info" aria-live="polite">
+                    Loading reservations...
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- View booking details dialog -->
+        <dialog
+            id="details-dialog"
+            class="admin-dialog details-dialog"
+            aria-labelledby="details-title"
+        >
+
+            <div class="admin-dialog-content">
+
+                <div class="dialog-heading">
+
+                    <div>
+
+                        <span class="dialog-eyebrow">
+                            RESERVATION INFORMATION
+                        </span>
+
+                        <h2 id="details-title">
+                            Booking details
+                        </h2>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        id="close-details-btn"
+                        class="dialog-close-btn"
+                        aria-label="Close booking details"
+                    >
+                        ×
+                    </button>
+
+                </div>
+
+
+                <!-- Details inserted dynamically -->
+                <div id="booking-details-content"></div>
+
+
+                <div class="dialog-actions">
+
+                    <button
+                        type="button"
+                        id="done-details-btn"
+                        class="btn secondary"
+                    >
+                        Close
+                    </button>
+
+                </div>
+
+            </div>
+
+        </dialog>
+
+
+        <!-- Update booking status dialog -->
+        <dialog
+            id="status-dialog"
+            class="admin-dialog"
+            aria-labelledby="status-title"
+        >
+
+            <div class="admin-dialog-content">
+
+                <span class="dialog-eyebrow">
+                    MANAGE RESERVATION
+                </span>
+
+                <h2 id="status-title">
+                    Update booking status
+                </h2>
+
+                <p>
+                    Change the current status of booking
+                    <strong id="status-booking-number"></strong>.
+                </p>
+
+                <div class="current-status-box">
+
+                    <span>Current status</span>
+
+                    <span id="current-booking-status"></span>
+
+                </div>
+
+                <form id="status-form" novalidate>
+
+                    <div class="field">
+
+                        <label for="new-status">
+                            New status
+                        </label>
+
+                        <select
+                            id="new-status"
+                            required
+                            aria-describedby="status-error"
+                        >
+
+                            <option value="">
+                                Select a status
+                            </option>
+
+                            <option value="requested">
+                                Requested
+                            </option>
+
+                            <option value="confirmed">
+                                Confirmed
+                            </option>
+
+                            <option value="done">
+                                Done
+                            </option>
+
+                            <option value="cancelled">
+                                Cancelled
+                            </option>
+
+                        </select>
+
+                        <small
+                            id="status-error"
+                            class="dialog-error"
+                        ></small>
+
+                    </div>
+
+                    <div class="dialog-actions">
+
+                        <button
+                            type="button"
+                            id="close-status-btn"
+                            class="btn secondary"
+                        >
+                            Cancel
+                        </button>
+
+                        <button
+                            type="submit"
+                            id="save-status-btn"
+                            class="btn"
+                        >
+                            Save changes
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </dialog>
+
+
+        <!-- Delete booking confirmation dialog -->
+        <dialog
+            id="delete-dialog"
+            class="admin-dialog delete-dialog"
+            aria-labelledby="delete-title"
+        >
+
+            <div class="admin-dialog-content">
+
+                <div class="delete-warning-icon" aria-hidden="true">
+
+                    <svg
+                        width="32"
+                        height="32"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    >
+                        <path d="M3 6h18M8 6V3h8v3"></path>
+                        <path d="m5 6 1 15h12l1-15"></path>
+                        <path d="M10 10v7M14 10v7"></path>
+                    </svg>
+
+                </div>
+
+                <span class="dialog-eyebrow">
+                    PERMANENT ACTION
+                </span>
+
+                <h2 id="delete-title">
+                    Delete this booking?
+                </h2>
+
+                <p>
+                    You are about to permanently delete booking
+                    <strong id="delete-booking-number"></strong>.
+                </p>
+
+                <div class="delete-warning">
+
+                    This action cannot be undone.
+                    The booking will be removed from the database.
+
+                </div>
+
+                <div class="dialog-actions">
+
+                    <button
+                        type="button"
+                        id="close-delete-btn"
+                        class="btn secondary"
+                    >
+                        Keep booking
+                    </button>
+
+                    <button
+                        type="button"
+                        id="confirm-delete-btn"
+                        class="btn danger"
+                    >
+                        Delete booking
+                    </button>
+
+                </div>
+
+            </div>
+
+        </dialog>
+
+    </main>
+
+
+    <!-- Shared footer -->
+    <div id="footer"></div>
+
+    <!-- External JavaScript files -->
+    <script src="/js/api.js"></script>
+    <script src="/js/layout.js"></script>
+    <script src="/js/admin-bookings.js"></script>
+
 </body>
 </html>
