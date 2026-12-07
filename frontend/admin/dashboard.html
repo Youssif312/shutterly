@@ -15,7 +15,44 @@
   <main class="container">
     <h1>Dashboard</h1>
     <div id="message"></div>
-    <div id="content"><p>TODO (Member 5)</p></div>
+    <section class="stats-grid" aria-label="Statistics">
+      <div class="card stat-card">
+        <div class="num" id="stat-photographers">–</div>
+        <div class="stat-label">Photographers</div>
+      </div>
+      <div class="card stat-card">
+        <div class="num" id="stat-month">–</div>
+        <div class="stat-label">Bookings this month</div>
+      </div>
+      <div class="card stat-card">
+        <div class="num" id="stat-upcoming">–</div>
+        <div class="stat-label">Upcoming sessions</div>
+      </div>
+      <div class="card stat-card">
+        <div class="num" id="stat-income">–</div>
+        <div class="stat-label">Income</div>
+      </div>
+    </section>
+
+    <h2>Latest bookings</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Booking #</th>
+            <th>Customer</th>
+            <th>Package</th>
+            <th>Session date</th>
+            <th>Total</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="latest-bookings">
+          <tr><td colspan="6">Loading…</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="more-link"><a href="/admin/bookings.html">Manage all bookings →</a></p>
   </main>
 
   <div id="footer"></div>

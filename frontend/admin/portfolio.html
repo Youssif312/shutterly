@@ -15,7 +15,51 @@
   <main class="container">
     <h1>Manage portfolio</h1>
     <div id="message"></div>
-    <div id="content"><p>TODO (Member 5)</p></div>
+    <div class="portfolio-layout">
+      <form id="add-form" class="card form-card" novalidate>
+        <h2>Add image link</h2>
+        <div class="field">
+          <label for="photographer_id">Photographer</label>
+          <select id="photographer_id">
+            <option value="">Loading…</option>
+          </select>
+          <div class="field-error" id="err-photographer_id"></div>
+        </div>
+        <div class="field">
+          <label for="category">Category</label>
+          <select id="category">
+            <option value="">Loading…</option>
+          </select>
+          <div class="field-error" id="err-category"></div>
+        </div>
+        <div class="field">
+          <label for="image_url">Image link (URL)</label>
+          <input id="image_url" type="url" placeholder="https://...">
+          <div class="field-error" id="err-image_url"></div>
+        </div>
+        <img id="preview" class="preview" src="" alt="Preview of the image link" hidden>
+        <button class="btn" type="submit">Add to portfolio</button>
+      </form>
+
+      <section>
+        <div class="toolbar">
+          <h2>Portfolio images</h2>
+          <select id="filter-photographer" aria-label="Filter by photographer">
+            <option value="">All photographers</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Image</th><th>Photographer</th><th>Category</th><th>Action</th></tr>
+            </thead>
+            <tbody id="images-table">
+              <tr><td colspan="4">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
   </main>
 
   <div id="footer"></div>
