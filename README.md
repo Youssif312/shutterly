@@ -8,7 +8,7 @@
 
 | Member | Name | What they built |
 |---|---|---|
-| 1 | _(name)_ | Packages API, Home, Packages, Package details, Admin: Manage packages |
+| 1 | _Youssef Abdalla_ | Packages API, Home, Packages, Package details, Admin: Manage packages |
 | 2 | _(name)_ | Bookings API, Book a session, My bookings, Admin: Manage bookings |
 | 3 | _(name)_ | Photographers API, Photographers page, Admin: Manage photographers |
 | 4 | _(name)_ | Messages API, About & contact, Admin: Messages |
