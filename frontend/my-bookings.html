@@ -1,26 +1,313 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>My bookings | Shutterly</title>
-  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
-  <link rel="stylesheet" href="/css/style.css">
-  <link rel="stylesheet" href="/css/my-bookings.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My bookings | Shutterly</title>
+
+    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/my-bookings.css">
 </head>
+
 <body>
-  <div id="navbar"></div>
 
-  <!-- Member 2 owns this page -->
-  <main class="container">
-    <h1>My bookings</h1>
-    <div id="message"></div>
-    <div id="content"><p>TODO (Member 2)</p></div>
-  </main>
+    <!-- Shared navigation -->
+    <div id="navbar"></div>
 
-  <div id="footer"></div>
-  <script src="/js/api.js"></script>
-  <script src="/js/layout.js"></script>
-  <script src="/js/my-bookings.js"></script>
+    <!-- Member 2: My Bookings page -->
+    <main class="container my-bookings-page">
+
+        <!-- Page heading -->
+        <section class="my-bookings-heading">
+
+            <span class="eyebrow">
+                YOUR PHOTOGRAPHY JOURNEY
+            </span>
+
+            <h1>
+                Your moments.
+                <span>Your bookings.</span>
+            </h1>
+
+            <p>
+                Find, track and manage your photography sessions.
+                Your memories are always worth keeping.
+            </p>
+
+        </section>
+
+        <!-- Search section -->
+        <section class="booking-search-panel">
+
+            <div class="search-heading">
+
+                <span class="search-eyebrow">
+                    YOUR RESERVATIONS
+                </span>
+
+                <h2>Find your bookings</h2>
+
+                <p>
+                    Enter the phone number or email address
+                    you used when making your reservation.
+                </p>
+
+            </div>
+
+            <form id="search-form" novalidate>
+
+                <label for="search-input">
+                    Phone number or email
+                </label>
+
+                <div class="search-row">
+
+                    <input
+                        type="text"
+                        id="search-input"
+                        name="search"
+                        placeholder="Enter your phone number or email"
+                        maxlength="150"
+                        required
+                        aria-describedby="search-error"
+                    >
+
+                    <button
+                        type="submit"
+                        id="search-btn"
+                        class="btn search-btn"
+                    >
+                        Search bookings
+                        <span aria-hidden="true">→</span>
+                    </button>
+
+                </div>
+
+                <small
+                    id="search-error"
+                    class="search-error"
+                ></small>
+
+            </form>
+
+        </section>
+
+        <!-- Success and error messages -->
+        <div
+            id="message"
+            role="status"
+            aria-live="polite"
+        ></div>
+
+        <!-- Booking results -->
+        <section class="booking-results">
+
+            <div
+                id="results-header"
+                class="results-header"
+                hidden
+            >
+
+                <div>
+                    <h2>Your reservations</h2>
+                    <p>Keep track of your upcoming sessions.</p>
+                </div>
+
+                <span id="results-count" class="results-count">
+                    0 bookings found
+                </span>
+
+            </div>
+
+            <!-- Loading state -->
+            <div
+                id="loading-state"
+                class="state-panel"
+                role="status"
+                hidden
+            >
+
+                <div class="loading-spinner"></div>
+
+                <h3>Finding your bookings...</h3>
+
+                <p>Retrieving your reservation details.</p>
+
+            </div>
+
+            <!-- Initial state -->
+            <div
+                id="initial-state"
+                class="state-panel"
+            >
+
+                <div class="state-icon" aria-hidden="true">
+
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="36"
+                        height="36"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    >
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+
+                </div>
+
+                <h3>Find your moments</h3>
+
+                <p>
+                    Search using your phone number or email
+                    to view your photography reservations.
+                </p>
+
+            </div>
+
+            <!-- Empty results state -->
+            <div
+                id="empty-state"
+                class="state-panel"
+                hidden
+            >
+
+                <div class="state-icon" aria-hidden="true">
+
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="36"
+                        height="36"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    >
+                        <rect
+                            x="3"
+                            y="5"
+                            width="18"
+                            height="16"
+                            rx="2"
+                        ></rect>
+
+                        <path d="M16 3v4M8 3v4M3 10h18"></path>
+                        <path d="m10 14 4 4m0-4-4 4"></path>
+                    </svg>
+
+                </div>
+
+                <h3>No bookings found</h3>
+
+                <p>
+                    Check your phone number or email
+                    and try searching again.
+                </p>
+
+                <a href="/book.html" class="btn">
+                    Book a new session
+                </a>
+
+            </div>
+
+            <!-- Booking cards inserted dynamically by JavaScript -->
+            <div
+                id="booking-list"
+                class="booking-list"
+                aria-live="polite"
+            ></div>
+
+        </section>
+
+        <!-- Cancellation confirmation dialog -->
+        <dialog
+            id="cancel-dialog"
+            class="cancel-dialog"
+            aria-labelledby="cancel-title"
+        >
+
+            <div class="dialog-content">
+
+                <span class="dialog-eyebrow">
+                    MANAGE YOUR RESERVATION
+                </span>
+
+                <h2 id="cancel-title">
+                    Cancel this booking?
+                </h2>
+
+                <p>
+                    You are about to cancel booking
+                    <strong id="cancel-booking-number"></strong>.
+                </p>
+
+                <p>
+                    Are you sure you want to continue?
+                </p>
+
+                <div class="dialog-actions">
+
+                    <button
+                        type="button"
+                        id="keep-booking-btn"
+                        class="btn secondary"
+                    >
+                        Keep booking
+                    </button>
+
+                    <button
+                        type="button"
+                        id="confirm-cancel-btn"
+                        class="btn danger"
+                    >
+                        Yes, cancel booking
+                    </button>
+
+                </div>
+
+            </div>
+
+        </dialog>
+
+        <!-- New booking section -->
+        <section class="new-booking-banner">
+
+            <div>
+                <span class="banner-eyebrow">
+                    MAKE MORE MEMORIES
+                </span>
+
+                <h2>Ready for your next session?</h2>
+
+                <p>
+                    Every moment deserves to be captured.
+                </p>
+            </div>
+
+            <a href="/book.html" class="btn">
+                Book a new session →
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- Shared footer -->
+    <div id="footer"></div>
+
+    <!-- External JavaScript -->
+    <script src="/js/api.js"></script>
+    <script src="/js/layout.js"></script>
+    <script src="/js/my-bookings.js"></script>
+
 </body>
 </html>
+>
