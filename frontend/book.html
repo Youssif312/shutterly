@@ -1,26 +1,332 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Book a session | Shutterly</title>
-  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
-  <link rel="stylesheet" href="/css/style.css">
-  <link rel="stylesheet" href="/css/book.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Book a session | Shutterly</title>
+
+    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/book.css">
 </head>
+
 <body>
-  <div id="navbar"></div>
 
-  <!-- Member 2 owns this page -->
-  <main class="container">
-    <h1>Book a session</h1>
-    <div id="message"></div>
-    <div id="content"><p>TODO (Member 2)</p></div>
-  </main>
+    <!-- Shared navigation -->
+    <div id="navbar"></div>
 
-  <div id="footer"></div>
-  <script src="/js/api.js"></script>
-  <script src="/js/layout.js"></script>
-  <script src="/js/book.js"></script>
+    <!-- Member 2: Booking page -->
+    <main class="container booking-page">
+
+        <!-- Page heading -->
+        <section class="booking-heading">
+            <span class="eyebrow">CAPTURE YOUR STORY</span>
+
+            <h1>Your moments, <span>our lens.</span></h1>
+
+            <p>
+                Book your next photography experience.
+                Every great memory starts with a moment.
+            </p>
+        </section>
+
+        <!-- Success and error messages -->
+        <div id="message" role="status" aria-live="polite"></div>
+
+        <div class="booking-layout">
+
+            <!-- Booking form -->
+            <section class="booking-panel">
+
+                <div class="section-heading">
+                    <span class="section-number">01</span>
+
+                    <div>
+                        <h2>Reservation details</h2>
+                        <p>Tell us a little about your session.</p>
+                    </div>
+                </div>
+
+                <form id="booking-form" novalidate>
+
+                    <div class="form-row">
+
+                        <!-- Customer name -->
+                        <div class="field">
+                            <label for="customer-name">
+                                Full name *
+                            </label>
+
+                            <input
+                                type="text"
+                                id="customer-name"
+                                name="customer_name"
+                                placeholder="Enter your full name"
+                                autocomplete="name"
+                                maxlength="100"
+                                required
+                                aria-describedby="name-error"
+                            >
+
+                            <small class="field-error" id="name-error"></small>
+                        </div>
+
+                        <!-- Phone number -->
+                        <div class="field">
+                            <label for="phone">
+                                Phone number *
+                            </label>
+
+                            <input
+                                type="tel"
+                                id="phone"
+                                name="phone"
+                                placeholder="01XXXXXXXXX"
+                                autocomplete="tel"
+                                maxlength="11"
+                                required
+                                aria-describedby="phone-error"
+                            >
+
+                            <small class="field-error" id="phone-error"></small>
+                        </div>
+
+                    </div>
+
+                    <!-- Email -->
+                    <div class="field">
+                        <label for="email">
+                            Email address
+                            <span class="optional">(Optional)</span>
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="you@example.com"
+                            autocomplete="email"
+                            maxlength="150"
+                            aria-describedby="email-error"
+                        >
+
+                        <small class="field-error" id="email-error"></small>
+                    </div>
+
+                    <!-- Package selection -->
+                    <div class="field">
+                        <label for="package">
+                            Photography package *
+                        </label>
+
+                        <select
+                            id="package"
+                            name="package_id"
+                            required
+                            aria-describedby="package-error"
+                        >
+                            <option value="">Loading packages...</option>
+                        </select>
+
+                        <small class="field-error" id="package-error"></small>
+                    </div>
+
+                    <div class="form-row">
+
+                        <!-- Session date -->
+                        <div class="field">
+                            <label for="session-date">
+                                Session date *
+                            </label>
+
+                            <input
+                                type="date"
+                                id="session-date"
+                                name="session_date"
+                                required
+                                aria-describedby="date-error"
+                            >
+
+                            <small class="field-hint">
+                                At least 2 days in advance.
+                            </small>
+
+                            <small class="field-error" id="date-error"></small>
+                        </div>
+
+                        <!-- Extra hours -->
+                        <div class="field">
+                            <label for="extra-hours">
+                                Extra hours
+                            </label>
+
+                            <div class="hours-control">
+
+                                <button
+                                    type="button"
+                                    id="decrease-hours"
+                                    class="hours-btn"
+                                    aria-label="Decrease extra hours"
+                                >−</button>
+
+                                <input
+                                    type="number"
+                                    id="extra-hours"
+                                    name="extra_hours"
+                                    min="0"
+                                    max="5"
+                                    step="1"
+                                    value="0"
+                                    aria-describedby="hours-error"
+                                >
+
+                                <button
+                                    type="button"
+                                    id="increase-hours"
+                                    class="hours-btn"
+                                    aria-label="Increase extra hours"
+                                >+</button>
+
+                            </div>
+
+                            <small class="field-hint">
+                                Up to 5 additional hours.
+                            </small>
+
+                            <small class="field-error" id="hours-error"></small>
+                        </div>
+
+                    </div>
+
+                    <!-- Location -->
+                    <div class="field">
+                        <label for="location">
+                            Session location *
+                        </label>
+
+                        <textarea
+                            id="location"
+                            name="location"
+                            rows="3"
+                            maxlength="255"
+                            placeholder="Where would you like your session to take place?"
+                            required
+                            aria-describedby="location-error"
+                        ></textarea>
+
+                        <small class="field-error" id="location-error"></small>
+                    </div>
+
+                    <!-- Submit booking -->
+                    <button
+                        type="submit"
+                        id="submit-btn"
+                        class="btn booking-submit"
+                        disabled
+                    >
+                        Request my booking
+                        <span aria-hidden="true">→</span>
+                    </button>
+
+                    <p class="form-note">
+                        No online payment is required.
+                    </p>
+
+                </form>
+
+            </section>
+
+            <!-- Right side -->
+            <aside class="booking-sidebar">
+
+                <!-- Dynamic price summary -->
+                <section class="booking-summary" aria-live="polite">
+
+                    <span class="summary-eyebrow">
+                        YOUR EXPERIENCE
+                    </span>
+
+                    <div class="summary-heading">
+                        <span class="section-number">02</span>
+                        <h2>Booking summary</h2>
+                    </div>
+
+                    <div class="summary-selected">
+                        <span>Selected package</span>
+
+                        <h3 id="summary-package">
+                            Choose your package
+                        </h3>
+
+                        <p id="summary-hours">
+                            Session duration: —
+                        </p>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Package price</span>
+                        <strong id="summary-price">0 EGP</strong>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>
+                            Extra hours (<span id="summary-extra-hours">0</span>)
+                        </span>
+
+                        <strong id="summary-extra-cost">0 EGP</strong>
+                    </div>
+
+                    <div class="summary-total">
+                        <span>Estimated total</span>
+                        <strong id="summary-total">0 EGP</strong>
+                    </div>
+
+                    <p class="summary-note">
+                        Your booking will be reviewed by our studio team.
+                    </p>
+
+                </section>
+
+                <!-- Booking information -->
+                <section class="booking-info">
+
+                    <h3>Good to know</h3>
+
+                    <ul>
+                        <li>
+                            Book your session at least two days in advance.
+                        </li>
+
+                        <li>
+                            Customize your session with up to five extra hours.
+                        </li>
+
+                        <li>
+                            Track your booking status and cancel eligible bookings.
+                        </li>
+                    </ul>
+
+                    <a href="/my-bookings.html" class="track-link">
+                        View my bookings →
+                    </a>
+
+                </section>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <!-- Shared footer -->
+    <div id="footer"></div>
+
+    <!-- External JavaScript files -->
+    <script src="/js/api.js"></script>
+    <script src="/js/layout.js"></script>
+    <script src="/js/book.js"></script>
+
 </body>
 </html>
+

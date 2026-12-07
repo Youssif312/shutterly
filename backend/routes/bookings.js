@@ -113,14 +113,18 @@ router.post('/', async (req, res) => {
             location
         } = req.body || {};
 
-        // 1. Validate customer name
-        if (typeof customer_name !== 'string' ||
-            !customer_name.trim() ||
-            customer_name.trim().length > 100) {
-            return res.status(400).json({
-                error: 'Valid customer name is required'
-            });
-        }
+       // 1. Validate customer name
+const namePattern = /^\p{L}[\p{L}\p{M}\s'-]*$/u;
+
+if (typeof customer_name !== 'string' ||
+    customer_name.trim().length < 2 ||
+    customer_name.trim().length > 100 ||
+    !namePattern.test(customer_name.trim())) {
+
+    return res.status(400).json({
+        error: 'Enter a valid customer name using letters only'
+    });
+}
 
         // 2. Validate phone
         if (typeof phone !== 'string' ||
