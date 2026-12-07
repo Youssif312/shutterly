@@ -15,7 +15,34 @@
   <main class="container">
     <h1>Packages</h1>
     <div id="message"></div>
-    <div id="content"><p>TODO (Member 1)</p></div>
+
+    <form id="filter-form" class="filters" novalidate>
+      <div class="field">
+        <label for="search">Search</label>
+        <input type="text" id="search" name="search" placeholder="Name or description">
+      </div>
+      <div class="field">
+        <label for="category">Category</label>
+        <select id="category" name="category">
+          <option value="">All categories</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="min_price">Min price (EGP)</label>
+        <input type="number" id="min_price" name="min_price" min="0" step="any" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label for="max_price">Max price (EGP)</label>
+        <input type="number" id="max_price" name="max_price" min="0" step="any" inputmode="decimal">
+      </div>
+      <div class="filter-actions">
+        <button type="submit" class="btn">Apply filters</button>
+        <button type="button" id="reset-btn" class="btn secondary">Clear</button>
+      </div>
+    </form>
+
+    <p id="result-count" class="result-count"></p>
+    <div id="content" class="grid"><p class="muted">Loading packages...</p></div>
   </main>
 
   <div id="footer"></div>

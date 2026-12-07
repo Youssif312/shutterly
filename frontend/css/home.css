@@ -1,1 +1,25 @@
 /* Member 1: styles for index.html only. External CSS only, no inline styles. */
+.hero { background: #1f2430; color: #fff; }
+.hero-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 32px; padding-top: 48px; padding-bottom: 48px; }
+.hero-text { flex: 1 1 340px; }
+.hero-text h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); margin: 0 0 12px; }
+.hero-text p { color: #d1d5db; max-width: 52ch; margin: 0 0 24px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero-gallery { flex: 1 1 340px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 150px 150px; gap: 12px; }
+.hero-gallery img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius); display: block; }
+.hero-gallery img:first-child { grid-row: span 2; }
+
+.home-section { margin-bottom: 40px; }
+.section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+
+.categories { display: flex; flex-wrap: wrap; gap: 16px; }
+.category-tile { flex: 1 1 200px; display: flex; flex-direction: column; gap: 4px; padding: 20px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); color: var(--text); transition: border-color .2s, transform .2s; }
+.category-tile:hover { border-color: var(--primary); transform: translateY(-2px); }
+.category-tile strong { font-size: 1.1rem; }
+.category-tile span { color: var(--muted); font-size: .9rem; }
+
+.package-card h3 { margin: 8px 0 4px; font-size: 1.05rem; }
+.package-card h3 a { color: var(--text); }
+.package-card .price { font-weight: 700; color: var(--primary); margin: 8px 0 0; }
+.muted { color: var(--muted); margin: 0; }
+.no-image { height: 180px; display: flex; align-items: center; justify-content: center; background: #f3f4f6; color: var(--muted); }
