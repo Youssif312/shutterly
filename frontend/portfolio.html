@@ -15,7 +15,19 @@
   <main class="container">
     <h1>Portfolio</h1>
     <div id="message"></div>
-    <div id="content"><p>TODO (Member 5)</p></div>
+    <p class="intro">Recent work from our photographers. Choose a category, then click any photo to see it full screen.</p>
+    <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
+    <div class="gallery" id="gallery"><p>Loading…</p></div>
+
+    <div class="lightbox" id="lightbox" hidden>
+      <button class="lb-btn lb-close" id="lb-close" type="button" aria-label="Close">✕</button>
+      <button class="lb-btn lb-prev" id="lb-prev" type="button" aria-label="Previous photo">‹</button>
+      <figure class="lb-figure">
+        <img id="lb-img" src="" alt="">
+        <figcaption id="lb-caption"></figcaption>
+      </figure>
+      <button class="lb-btn lb-next" id="lb-next" type="button" aria-label="Next photo">›</button>
+    </div>
   </main>
 
   <div id="footer"></div>
