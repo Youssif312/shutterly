@@ -1,1 +1,185 @@
 /* Member 3: styles for admin/photographers.html only. External CSS only, no inline styles. */
+
+.admin-photographers-heading {
+  margin: 30px 0;
+}
+
+.admin-photographers-heading p {
+  color: #666;
+}
+
+.photographer-form-section,
+.photographers-table-section {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 30px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.photographer-form-section h2,
+.photographers-table-section h2 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: #202430;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-weight: 600;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font: inherit;
+  background: #fff;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: 2px solid #a10f19;
+  outline-offset: 1px;
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+#save-button,
+#cancel-button,
+.edit-button,
+.delete-button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 7px;
+  font: inherit;
+  cursor: pointer;
+}
+
+#save-button {
+  background: #a10f19;
+  color: white;
+}
+
+#save-button:hover {
+  background: #800b13;
+}
+
+#cancel-button {
+  background: #e5e5e5;
+  color: #333;
+}
+
+#cancel-button[hidden] {
+  display: none;
+}
+
+#form-error {
+  color: #a10f19;
+  margin-top: 12px;
+}
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.photographers-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 650px;
+}
+
+.photographers-table th,
+.photographers-table td {
+  padding: 14px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+
+.photographers-table th {
+  background: #202430;
+  color: white;
+}
+
+.photographers-table tbody tr:hover {
+  background: #f7f5f2;
+}
+
+.admin-photographer-photo {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #eee;
+}
+
+.table-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.edit-button {
+  background: #202430;
+  color: white;
+}
+
+.delete-button {
+  background: #a10f19;
+  color: white;
+}
+
+.edit-button:hover,
+.delete-button:hover {
+  opacity: 0.85;
+}
+
+#photographer-form button:disabled,
+.table-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .photographer-form-section,
+  .photographers-table-section {
+    padding: 15px;
+  }
+
+  .form-actions button {
+    width: 100%;
+  }
+}
