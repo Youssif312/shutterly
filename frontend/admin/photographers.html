@@ -9,18 +9,94 @@
   <link rel="stylesheet" href="/css/admin-photographers.css">
 </head>
 <body data-admin="true">
+
   <div id="navbar"></div>
 
   <!-- Member 3 owns this page -->
   <main class="container">
-    <h1>Manage photographers</h1>
-    <div id="message"></div>
-    <div id="content"><p>TODO (Member 3)</p></div>
+
+    <section class="admin-photographers-heading">
+      <h1>Manage Photographers</h1>
+      <p>Add, edit and manage studio photographers.</p>
+    </section>
+
+    <div id="message" aria-live="polite"></div>
+
+    <section class="photographer-form-section">
+
+      <h2 id="form-title">Add Photographer</h2>
+
+      <form id="photographer-form" novalidate>
+
+        <input type="hidden" id="photographer-id">
+
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label for="name">Full Name *</label>
+            <input type="text" id="name" required
+                   placeholder="Enter photographer name">
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email"
+                   placeholder="name@example.com">
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone"
+                   placeholder="01012345678">
+          </div>
+
+          <div class="form-group">
+            <label for="photo-url">Photo URL</label>
+            <input type="url" id="photo-url"
+                   placeholder="https://example.com/photo.jpg">
+          </div>
+
+          <div class="form-group full-width">
+            <label for="bio">Biography</label>
+            <textarea id="bio" rows="4"
+                      placeholder="Enter photographer biography"></textarea>
+          </div>
+
+        </div>
+
+        <div id="form-error" role="alert"></div>
+
+        <div class="form-actions">
+          <button type="submit" id="save-button">
+            Add Photographer
+          </button>
+
+          <button type="button" id="cancel-button" hidden>
+            Cancel Edit
+          </button>
+        </div>
+
+      </form>
+
+    </section>
+
+    <section class="photographers-table-section">
+
+      <h2>All Photographers</h2>
+
+      <div id="content">
+        <p>Loading photographers...</p>
+      </div>
+
+    </section>
+
   </main>
 
   <div id="footer"></div>
+
   <script src="/js/api.js"></script>
   <script src="/js/layout.js"></script>
   <script src="/js/admin-photographers.js"></script>
+
 </body>
 </html>
