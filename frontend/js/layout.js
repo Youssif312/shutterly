@@ -24,4 +24,34 @@
   }
   const foot = document.getElementById('footer');
   if (foot) foot.innerHTML = `<div class="footer">© ${new Date().getFullYear()} Shutterly. Project 25.</div>`;
+
+  // Easter egg: hold A + N together for 5 seconds to open the admin dashboard
+  const held = new Set();
+  let eggTimer = null;
+
+  function stopEgg() {
+    clearTimeout(eggTimer);
+    eggTimer = null;
+  }
+
+  document.addEventListener('keydown', (e) => {
+    const tag = (e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.target.isContentEditable) return;
+
+    if (e.code !== 'KeyA' && e.code !== 'KeyN') return;
+    held.add(e.code);
+
+    if (held.has('KeyA') && held.has('KeyN') && !eggTimer) {
+      eggTimer = setTimeout(() => {
+        location.href = '/admin/dashboard.html';
+      }, 5000);
+    }
+  });
+
+  document.addEventListener('keyup', (e) => {
+    held.delete(e.code);
+    if (!(held.has('KeyA') && held.has('KeyN'))) stopEgg();
+  });
+
+  window.addEventListener('blur', () => { held.clear(); stopEgg(); });
 })();
