@@ -12,7 +12,7 @@
   /* ---------- small helpers ---------- */
   // "Sara Ali" -> "SA"
   function initials(name) {
-    return String(name).trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+    return String(name).trim().split(/\s+/).filter(Boolean).slice(0, 2).map((w) => [...w][0] || '').join('').toUpperCase() || '?';
   }
 
   // "2026-12-12 00:48:16" -> "12 Dec 2026, 00:48"
@@ -90,9 +90,11 @@
       messages = await api.get('/messages');
       updateCounts();
       renderList();
+      return true;
     } catch (e) {
       list.innerHTML = '<p class="empty">Could not load messages.</p>';
       showMessage(e.message, 'error');
+      return false;
     }
   }
 
@@ -110,8 +112,8 @@
 
   refreshBtn.addEventListener('click', async () => {
     deletingId = null;
-    await loadMessages();
-    showMessage('Inbox refreshed.', 'success');
+    const ok = await loadMessages();
+    if (ok) showMessage('Inbox refreshed.', 'success');
   });
 
   list.addEventListener('click', async (e) => {
