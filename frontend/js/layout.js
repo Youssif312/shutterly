@@ -25,16 +25,73 @@
   const foot = document.getElementById('footer');
   if (foot) foot.innerHTML = `<div class="footer">© ${new Date().getFullYear()} Shutterly. Project 25.</div>`;
 
-  // Easter egg: hold A + N together for 5 seconds to open the admin dashboard
+  // Easter egg: hold A + N together for 5 seconds, then enter the password to open the admin dashboard
+  const EGG_PASSWORD = '1234';
   const held = new Set();
   let eggTimer = null;
+  let eggOpen = false;
 
   function stopEgg() {
     clearTimeout(eggTimer);
     eggTimer = null;
   }
 
+  function showEggPrompt() {
+    if (eggOpen) return;
+    eggOpen = true;
+
+    const css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = '/css/egg.css';
+    document.head.appendChild(css);
+
+    const overlay = document.createElement('div');
+    overlay.className = 'egg-overlay';
+    overlay.innerHTML = `
+      <div class="egg-box">
+        <h2>Enter password</h2>
+        <input type="password" class="egg-input" autocomplete="off">
+        <div class="egg-error"></div>
+        <div class="egg-actions">
+          <button type="button" class="btn secondary small egg-cancel">Cancel</button>
+          <button type="button" class="btn small egg-ok">Open</button>
+        </div>
+      </div>`;
+    document.body.appendChild(overlay);
+
+    const input = overlay.querySelector('.egg-input');
+    const error = overlay.querySelector('.egg-error');
+
+    function close() {
+      overlay.remove();
+      css.remove();
+      eggOpen = false;
+    }
+    function submit() {
+      if (input.value === EGG_PASSWORD) {
+        location.href = '/admin/dashboard.html';
+      } else {
+        error.textContent = 'Wrong password';
+        input.value = '';
+        input.focus();
+      }
+    }
+
+    // Ignore auto-repeat so the still-held A/N keys don't type into the box
+    input.addEventListener('keydown', (e) => {
+      if (e.repeat) e.preventDefault();
+      if (e.key === 'Enter') submit();
+      if (e.key === 'Escape') close();
+    });
+    overlay.querySelector('.egg-ok').addEventListener('click', submit);
+    overlay.querySelector('.egg-cancel').addEventListener('click', close);
+    overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
+    input.focus();
+  }
+
   document.addEventListener('keydown', (e) => {
+    if (eggOpen) return;
+    // Don't trigger while the user is typing in a form
     const tag = (e.target.tagName || '').toLowerCase();
     if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.target.isContentEditable) return;
 
@@ -43,7 +100,9 @@
 
     if (held.has('KeyA') && held.has('KeyN') && !eggTimer) {
       eggTimer = setTimeout(() => {
-        location.href = '/admin/dashboard.html';
+        eggTimer = null;
+        held.clear();
+        showEggPrompt();
       }, 5000);
     }
   });
