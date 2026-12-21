@@ -10,25 +10,58 @@ const router = express.Router();
 // Columns of one message, in the shape the contract promises
 const BASE_SELECT = 'SELECT id, name, email, message, is_read, created_at FROM messages';
 
+// Letters (English or Arabic), spaces, hyphens and apostrophes; must start with a letter
+const NAME_REGEX = /^\p{L}[\p{L}\p{M}\s'-]*$/u;
+const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}$/;
+const MAX_MESSAGE_LENGTH = 1000;
+
 const badRequest = (res, details) =>
   res.status(400).json({ error: 'Validation failed', details });
+
+function isStrictEmail(email) {
+  if (!rules.isValidEmail(email) || !EMAIL_REGEX.test(email)) return false;
+  if (email.includes('..') || email.startsWith('.') || email.includes('.@')) return false;
+  return true;
+}
+
+function parseId(raw) {
+  return /^\d+$/.test(String(raw)) && Number(raw) > 0 ? Number(raw) : null;
+}
 
 // Reads and checks the request body. Returns { data, details }.
 function validateMessage(body) {
   const b = body || {};
-  const data = {
-    name: String(b.name ?? '').trim(),
-    email: String(b.email ?? '').trim(),
-    message: String(b.message ?? '').trim()
-  };
   const details = [];
-  if (!data.name) details.push('Name is required');
-  else if (data.name.length > 100) details.push('Name must be 100 characters or fewer');
-  if (!data.email) details.push('Email is required');
-  else if (!rules.isValidEmail(data.email)) details.push('Email is not valid');
-  else if (data.email.length > 150) details.push('Email must be 150 characters or fewer');
-  if (!data.message) details.push('Message is required');
-  return { data, details };
+
+  const name = typeof b.name === 'string' ? b.name.trim() : '';
+  const email = typeof b.email === 'string' ? b.email.trim() : '';
+  const message = typeof b.message === 'string' ? b.message.trim() : '';
+
+  if (typeof b.name !== 'string' || !name) {
+    details.push('Name is required');
+  } else if (name.length < 2) {
+    details.push('Name must be at least 2 characters');
+  } else if (name.length > 100) {
+    details.push('Name must be 100 characters or fewer');
+  } else if (!NAME_REGEX.test(name)) {
+    details.push('Name must contain letters only');
+  }
+
+  if (typeof b.email !== 'string' || !email) {
+    details.push('Email is required');
+  } else if (email.length > 150) {
+    details.push('Email must be 150 characters or fewer');
+  } else if (!isStrictEmail(email)) {
+    details.push('Email is not valid');
+  }
+
+  if (typeof b.message !== 'string' || !message) {
+    details.push('Message is required');
+  } else if (message.length > MAX_MESSAGE_LENGTH) {
+    details.push(`Message must be ${MAX_MESSAGE_LENGTH} characters or fewer`);
+  }
+
+  return { data: { name, email, message }, details };
 }
 
 async function findMessage(id) {
@@ -68,9 +101,12 @@ router.post('/', async (req, res, next) => {
 // PATCH /messages/:id   marks the message as read, returns the updated message
 router.patch('/:id', async (req, res, next) => {
   try {
-    const [result] = await pool.query('UPDATE messages SET is_read = 1 WHERE id = ?', [req.params.id]);
+    const id = parseId(req.params.id);
+    if (!id) return res.status(400).json({ error: 'Invalid message id' });
+
+    const [result] = await pool.query('UPDATE messages SET is_read = 1 WHERE id = ?', [id]);
     if (result.affectedRows === 0) return res.status(404).json({ error: 'Message not found' });
-    res.json(await findMessage(req.params.id));
+    res.json(await findMessage(id));
   } catch (err) {
     next(err);
   }
@@ -79,7 +115,10 @@ router.patch('/:id', async (req, res, next) => {
 // DELETE /messages/:id
 router.delete('/:id', async (req, res, next) => {
   try {
-    const [result] = await pool.query('DELETE FROM messages WHERE id = ?', [req.params.id]);
+    const id = parseId(req.params.id);
+    if (!id) return res.status(400).json({ error: 'Invalid message id' });
+
+    const [result] = await pool.query('DELETE FROM messages WHERE id = ?', [id]);
     if (result.affectedRows === 0) return res.status(404).json({ error: 'Message not found' });
     res.json({ message: 'Message deleted' });
   } catch (err) {

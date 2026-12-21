@@ -16,6 +16,17 @@
     field(name).classList.add('invalid');
   }
 
+  // Letters (English or Arabic), spaces, hyphens and apostrophes; must start with a letter
+  const NAME_REGEX = /^\p{L}[\p{L}\p{M}\s'-]*$/u;
+  const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}$/;
+  const MAX_MESSAGE_LENGTH = 1000;
+
+  function isStrictEmail(email) {
+    if (!EMAIL_REGEX.test(email)) return false;
+    if (email.includes('..') || email.startsWith('.') || email.includes('.@')) return false;
+    return true;
+  }
+
   // Returns { ok, payload }. Shows an error under every bad field.
   function validate() {
     clearErrors();
@@ -28,9 +39,16 @@
     const fail = (name, text) => { setError(name, text); ok = false; };
 
     if (!payload.name) fail('name', 'Enter your name.');
+    else if (payload.name.length < 2) fail('name', 'Name must be at least 2 characters.');
+    else if (payload.name.length > 100) fail('name', 'Name must be 100 characters or fewer.');
+    else if (!NAME_REGEX.test(payload.name)) fail('name', 'Name must contain letters only (no numbers or symbols).');
+
     if (!payload.email) fail('email', 'Enter your email.');
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) fail('email', 'Enter a valid email, like name@example.com');
+    else if (payload.email.length > 150) fail('email', 'Email must be 150 characters or fewer.');
+    else if (!isStrictEmail(payload.email)) fail('email', 'Enter a valid email, like name@example.com');
+
     if (!payload.message) fail('message', 'Write your message.');
+    else if (payload.message.length > MAX_MESSAGE_LENGTH) fail('message', `Message must be ${MAX_MESSAGE_LENGTH} characters or fewer.`);
 
     return { ok, payload };
   }
