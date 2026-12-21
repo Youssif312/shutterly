@@ -9,10 +9,10 @@
 | Member | Name | What they built |
 |---|---|---|
 | 1 | _Youssef Abdalla_ | Packages API, Home, Packages, Package details, Admin: Manage packages |
-| 2 | _(name)_ | Bookings API, Book a session, My bookings, Admin: Manage bookings |
-| 3 | _(name)_ | Photographers API, Photographers page, Admin: Manage photographers |
-| 4 | _(name)_ | Messages API, About & contact, Admin: Messages |
-| 5 | _(name)_ | Stats API, Portfolio API, Admin: Dashboard, Portfolio gallery, Admin: Manage portfolio |
+| 2 | _Shahd Alsahar_ | Bookings API, Book a session, My bookings, Admin: Manage bookings |
+| 3 | _Youssef Badr_ | Photographers API, Photographers page, Admin: Manage photographers |
+| 4 | _Sohila Esmail_ | Messages API, About & contact, Admin: Messages |
+| 5 | _Omar Tarek_ | Stats API, Portfolio API, Admin: Dashboard, Portfolio gallery, Admin: Manage portfolio |
 
 ## How to run
 
