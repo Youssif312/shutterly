@@ -26,7 +26,6 @@
    npm run dev              # uses nodemon; or: npm start
    ```
 4. Open **http://localhost:3000** (user side).
-5. Admin side: **http://localhost:3000/admin/dashboard.html** (not linked from the user navbar).
 
 ## Project structure
 
